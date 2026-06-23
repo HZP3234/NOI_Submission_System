@@ -1,0 +1,35 @@
+﻿// 公共基础协议
+syntax = "proto3";
+package noi;
+option csharp_namespace = "NOI_Common.Proto";
+
+enum Status {
+  SUCCESS = 0;
+  FAILED = 1;
+  AUTH_ERROR = 2;
+  DUPLICATE_UPLOAD = 3;   // 答题文件已上传（防重复）
+  FILE_ERROR = 4;
+  PARAM_ERROR = 5;
+  ALREADY_LOGGED_IN = 6;   // 该考生已在其他设备登录
+  ANSWER_ALREADY_RECEIVED = 7;  // 答题文件已接收（时间到自动上传后考生不能再手动上传）
+  SIGNATURE_UPLOADED = 8;        // 电子签名已上传
+  DEVICE_BIND_MISMATCH = 9;      // 设备绑定校验失败（IP/MAC/主机名不匹配）
+}
+
+message DeviceBind {
+  string ip = 1;
+  string mac = 2;
+  string host_name = 3;
+}
+
+message Header {
+  string seq_id = 1;
+  DeviceBind device = 2;
+  bool is_encrypt = 3;
+}
+
+message CommonResp {
+  Header header = 1;
+  Status status = 2;
+  string msg = 3;
+}

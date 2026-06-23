@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Google.Protobuf" Version="3.27.3" />
+        <PackageReference Include="Grpc.Tools" Version="2.66.0">
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <!-- proto_path 设为 Protocal 目录，import 直接用文件名 -->
+    <ItemGroup>
+        <Protobuf Include="Protocal\*.proto" GrpcServices="None" ProtoRoot="Protocal" />
+    </ItemGroup>
+
+</Project>

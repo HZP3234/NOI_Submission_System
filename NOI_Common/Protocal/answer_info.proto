@@ -1,0 +1,36 @@
+﻿// 答题检查协议
+syntax = "proto3";
+package noi;
+option csharp_namespace = "NOI_Common.Proto";
+
+import "common.proto";
+import "exam_arrange.proto";
+
+message AnswerItem {
+  string problem_name = 1;
+  string file_path = 2;
+  int64 file_size = 3;
+  string file_md5 = 4;
+  bool is_finished = 5;
+}
+
+message CheckAnswerReq {
+  Header header = 1;
+  Student student = 2;
+}
+
+message CheckAnswerResp {
+  Header header = 1;
+  Status status = 2;
+  repeated AnswerItem answers = 3;
+  int32 finished_count = 4;
+}
+
+message AnswerInfoTable {
+  Student student = 1;
+  repeated AnswerItem answers = 2;
+  int64 check_time = 3;
+  string teacher_sign = 4;
+  /// <summary>考生电子签名图片（PNG 格式，Base64 编码）</summary>
+  string candidate_signature = 5;
+}

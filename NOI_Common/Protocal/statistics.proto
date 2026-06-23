@@ -1,0 +1,29 @@
+﻿// 数据统计协议
+syntax = "proto3";
+package noi;
+option csharp_namespace = "NOI_Common.Proto";
+
+import "common.proto";
+import "exam_arrange.proto";
+
+message ReceiveRecord {
+  Student student = 1;
+  string upload_time = 2;
+  string server_path = 3;
+  bool is_received = 4;
+}
+
+message AbsentRecord {
+  Student student = 1;
+  string reason = 2;
+}
+
+message ReceiveStat {
+  Header header = 1;
+  string exam_room_id = 2;
+  int32 total_student = 3;
+  int32 received_count = 4;
+  int32 absent_count = 5;
+  repeated ReceiveRecord records = 6;
+  repeated AbsentRecord absents = 7;
+}

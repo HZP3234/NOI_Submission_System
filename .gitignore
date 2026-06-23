@@ -1,0 +1,17 @@
+# .NET 编译输出
+bin/
+obj/
+publish/
+*.exe
+*.dll
+*.pdb
+
+# 用户配置文件
+*.DotSettings.user
+
+# IDE 文件夹
+.vs/
+
+# 运行时文件
+*.log
+*.tmp

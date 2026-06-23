@@ -1,0 +1,21 @@
+﻿// 考生登录认证
+syntax = "proto3";
+package noi;
+option csharp_namespace = "NOI_Common.Proto";
+
+import "common.proto";
+import "exam_arrange.proto";
+import "exam_problem.proto";
+
+message StudentLoginReq {
+  Header header = 1;
+  string ticket_id = 2;
+  string id_card_last4 = 3;
+}
+
+message StudentLoginResp {
+  Header header = 1;
+  Status status = 2;
+  Student student = 3;
+  ProblemInfo problem = 4;
+}

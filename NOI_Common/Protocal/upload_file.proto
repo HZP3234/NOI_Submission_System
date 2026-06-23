@@ -1,0 +1,42 @@
+﻿// 答题文件上传
+syntax = "proto3";
+package noi;
+option csharp_namespace = "NOI_Common.Proto";
+
+import "common.proto";
+import "exam_arrange.proto";
+import "answer_info.proto";
+
+message UploadAnswerReq {
+  Header header = 1;
+  Student student = 2;
+  AnswerInfoTable answer_table = 3;
+  bytes file_content = 4;
+  string file_name = 5;
+  /// <summary>是否为自动提交（时间到自动上传）</summary>
+  bool is_auto_submit = 6;
+}
+
+message UploadAnswerResp {
+  CommonResp common = 1;
+  string save_path = 2;
+  /// <summary>答题文件是否已接收（用于防重复检查）</summary>
+  bool answer_received = 3;
+}
+
+// =====================================================
+// 电子签名单独上传协议
+// =====================================================
+
+message UploadSignatureReq {
+  Header header = 1;
+  /// <summary>考生准考证号（用于文件名命名）</summary>
+  string ticket_id = 2;
+  /// <summary>电子签名图片内容（PNG格式）</summary>
+  bytes signature_image = 3;
+}
+
+message UploadSignatureResp {
+  CommonResp common = 1;
+  string save_path = 2;
+}

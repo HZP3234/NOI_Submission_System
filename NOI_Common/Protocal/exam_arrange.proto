@@ -1,0 +1,40 @@
+﻿// 考场安排协议
+syntax = "proto3";
+package noi;
+option csharp_namespace = "NOI_Common.Proto";
+
+import "common.proto";
+
+message Student {
+  string exam_room_id = 1;
+  string seat_no = 2;
+  string ticket_id = 3;
+  string name = 4;
+  string id_card_last4 = 5;
+  string gender = 6;
+  string school = 7;
+  DeviceBind bind_device = 8;
+}
+
+message ExamRoom {
+  string room_id = 1;
+  string room_name = 2;
+  repeated Student students = 3;
+}
+
+message ExamArrangeList {
+  Header header = 1;
+  repeated ExamRoom rooms = 2;
+}
+
+message QueryStudentReq {
+  Header header = 1;
+  string ticket_id = 2;
+  string id_card_last4 = 3;
+}
+
+message QueryStudentResp {
+  Header header = 1;
+  Status status = 2;
+  Student student = 3;
+}

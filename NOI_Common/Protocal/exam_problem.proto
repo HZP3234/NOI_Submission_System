@@ -1,0 +1,40 @@
+﻿// 试题下发协议
+syntax = "proto3";
+package noi;
+option csharp_namespace = "NOI_Common.Proto";
+
+import "common.proto";
+
+message ProblemPackage {
+  string file_name = 1;
+  int64 file_size = 2;
+  string file_md5 = 3;
+  string save_path = 4;
+}
+
+message ProblemInfo {
+  int32 problem_count = 1;
+  repeated string problem_names = 2;
+  string dir_structure = 3;
+}
+
+message PwdInfo {
+  string unpack_pwd = 1;
+  string pwd_save_path = 2;
+}
+
+message PushProblemPackageReq {
+  Header header = 1;
+  ProblemPackage pkg = 2;
+  bytes file_content = 3;
+}
+
+message PushProblemInfoReq {
+  Header header = 1;
+  ProblemInfo info = 2;
+}
+
+message PushUnpackPwdReq {
+  Header header = 1;
+  PwdInfo pwd = 2;
+}

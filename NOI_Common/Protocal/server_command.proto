@@ -1,0 +1,38 @@
+﻿// 服务端指令
+syntax = "proto3";
+package noi;
+option csharp_namespace = "NOI_Common.Proto";
+
+import "common.proto";
+
+message CleanDiskCmd {
+  string work_disk = 1;
+  repeated string reserve_dirs = 2;
+  repeated string reserve_files = 3;
+}
+
+message PushWallpaperCmd {
+  string ticket_id = 1;
+  string name = 2;
+  string exam_room = 3;
+  string seat_no = 4;
+}
+
+message ServerCommandMsg {
+  enum CmdType {
+    BIND_DEVICE = 0;
+    CLEAN_DISK = 1;
+    PUSH_WALLPAPER = 2;
+  }
+  Header header = 1;
+  CmdType type = 2;
+  oneof cmd {
+    DeviceBind bind = 3;
+    CleanDiskCmd clean = 4;
+    PushWallpaperCmd wallpaper = 5;
+  }
+}
+
+message CommandResp {
+  CommonResp common = 1;
+}
